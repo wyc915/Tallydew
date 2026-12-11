@@ -235,7 +235,7 @@ export function Confirm({
 export function Toaster() {
   const { toasts, dismiss } = useUI();
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex flex-col items-center gap-2 px-4 lg:bottom-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--nav-h)+8px)] z-[60] flex flex-col items-center gap-2 px-4 lg:bottom-6">
       <AnimatePresence initial={false}>
         {toasts.map((t) => (
           <motion.div

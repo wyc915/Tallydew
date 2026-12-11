@@ -101,7 +101,7 @@ export function Layout() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto w-full max-w-3xl px-4 pb-32 pt-5 sm:px-6 lg:pb-12 lg:pt-10"
+            className="mx-auto w-full max-w-3xl px-4 pb-[calc(var(--nav-h)+24px)] pt-5 sm:px-6 lg:pb-12 lg:pt-10"
           >
             {outlet}
           </motion.div>
@@ -109,9 +109,9 @@ export function Layout() {
       </main>
       </div>
 
-      {/* Mobile tab bar */}
-      <nav className="fixed inset-x-3 bottom-[max(0.75rem,var(--safe-bottom))] z-40 lg:hidden">
-        <div className="mx-auto flex h-16 max-w-md items-center justify-around rounded-[26px] border border-border bg-surface/85 px-2 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl">
+      {/* Mobile tab bar: floats --dock-b above the bottom edge, partly inside the home-indicator inset */}
+      <nav className="fixed inset-x-3 bottom-[var(--dock-b)] z-40 lg:hidden">
+        <div className="mx-auto flex h-16 max-w-[440px] items-center justify-around rounded-[26px] border border-border bg-surface/85 px-2 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl">
           {MOBILE.map((n, i) =>
             n ? (
               <NavLink key={n.to} to={n.to} end={n.to === '/'} className="relative flex w-14 flex-col items-center gap-0.5 py-1">

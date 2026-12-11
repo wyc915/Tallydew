@@ -70,6 +70,10 @@
   :root {
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
+    /* Tab bar's distance from the screen bottom: sinks 10px into the home-indicator inset, never under 10px */
+    --dock-b: max(10px, calc(var(--safe-bottom) - 10px));
+    /* Room to leave for the tab bar = distance + 64px bar + ~16px the centre button sticks up */
+    --nav-h: calc(var(--dock-b) + 80px);
   }
   /* The document is locked: it never scrolls or rubber-bands (pages scroll inside <main>), so iPhone
      Safari never sees content sliding under the status bar and doesn't blur it. */
