@@ -132,6 +132,7 @@ npm start            # API 同時提供前端靜態檔，預設 http://127.0.0.1
 | `JWT_SECRET` | JWT 簽章金鑰（未設定會自動產生並存於 `DATA_DIR`） | 自動 |
 | `COOKIE_SECURE` | 透過 HTTPS 提供服務時設為 `1` | 關閉 |
 | `ALLOW_REGISTER` | 設為 `0` 關閉註冊（建好自己的帳號後使用） | 開放 |
+| `LOG_REQUESTS` | 設為 `1` 記錄每一個請求（預設只記錄失敗的請求） | 關閉 |
 
 備份：直接複製 `DATA_DIR/ledger.db` 即可。
 

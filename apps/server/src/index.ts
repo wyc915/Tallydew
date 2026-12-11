@@ -1,4 +1,4 @@
-import Fastify from 'fastify';
+import Fastify, { LogController, type FastifyReply, type FastifyRequest } from 'fastify';
 import cookie from '@fastify/cookie';
 import jwt from '@fastify/jwt';
 import fastifyStatic from '@fastify/static';
@@ -33,8 +33,31 @@ function jwtSecret() {
   return s;
 }
 
+/**
+ * Fastify logs an "incoming request" + "request completed" pair for every file a page loads,
+ * which buries everything else. Keep only requests that failed (5xx or an error);
+ * set LOG_REQUESTS=1 to log every request again.
+ */
+class QuietLogController extends LogController {
+  private readonly all = process.env.LOG_REQUESTS === '1';
+
+  override incomingRequest(request: FastifyRequest, reply: FastifyReply, metadata?: Record<string, unknown>): void {
+    if (this.all) super.incomingRequest(request, reply, metadata);
+  }
+
+  override requestCompleted(
+    error: Error | null | undefined,
+    request: FastifyRequest,
+    reply: FastifyReply,
+    metadata?: Record<string, unknown>,
+  ): void {
+    if (this.all || error || reply.statusCode >= 500) super.requestCompleted(error, request, reply, metadata);
+  }
+}
+
 const app = Fastify({
   logger: { level: process.env.LOG_LEVEL ?? 'info' },
+  logController: new QuietLogController(),
   bodyLimit: 1024 * 1024,
   // Behind a reverse proxy on this machine (e.g. `tailscale serve`) every request arrives from
   // 127.0.0.1; trust X-Forwarded-For only from loopback so login throttling sees the real client.
