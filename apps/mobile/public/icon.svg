@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>拾分 Tallydew</title>
-  <rect width="512" height="512" rx="114" fill="#ecfdf5"/>
-  <rect x="2" y="2" width="508" height="508" rx="112" fill="none" stroke="#bbf7d0" stroke-width="4"/>
-  <!-- three drops growing left → right: 一點一滴 -->
-  <g transform="translate(256 256) scale(0.86) translate(-275.7 -275.8)">
-    <path transform="translate(119.5 338.5) scale(1.195)" d="M0,-50 C20,-24 36,-6 36,14 A36,36 0 0 1 -36,14 C-36,-6 -20,-24 0,-50 Z" fill="#6ee7b7"/>
-    <path transform="translate(233.2 310) scale(1.763)" d="M0,-50 C20,-24 36,-6 36,14 A36,36 0 0 1 -36,14 C-36,-6 -20,-24 0,-50 Z" fill="#34d399"/>
-    <path transform="translate(386.8 275.9) scale(2.446)" d="M0,-50 C20,-24 36,-6 36,14 A36,36 0 0 1 -36,14 C-36,-6 -20,-24 0,-50 Z" fill="#059669"/>
+  <rect width="512" height="512" rx="114" fill="#10b981"/>
+  <!-- a T for Tallydew, with one drop falling from it: 一點一滴 -->
+  <g fill="#ffffff">
+    <rect x="123" y="123" width="266" height="67" rx="33.5"/>
+    <rect x="222.5" y="123" width="67" height="205" rx="33.5"/>
+    <path transform="translate(256 410) scale(0.72)" d="M0,-50 C20,-24 36,-6 36,14 A36,36 0 0 1 -36,14 C-36,-6 -20,-24 0,-50 Z"/>
   </g>
 </svg>
